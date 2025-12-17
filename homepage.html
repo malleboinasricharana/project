@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioMorph</title>
+  <style>
+    /* --- Color Variables for easier tweaks --- */
+    :root {
+      --bg-dark: #0D1B2A;
+      --bg-dark-2: #1B263B;
+      --accent-cool: #00CFC8;
+      --accent-warm: #0ea5e9;
+      --text-light: #E0E1DD;
+      --text-muted: #CAD2C5;
+    }
+
+    /* --- General Reset --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg-dark), var(--bg-dark-2));
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* --- Navbar --- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--bg-dark-2);
+      padding: 12px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      z-index: 1000;
+    }
+
+    nav h1 {
+      font-size: 1.2rem;
+      color: var(--accent-cool);
+    }
+
+    nav input {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--text-muted);
+      outline: none;
+      font-size: 14px;
+      width: 220px;
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .nav-btn {
+      background: var(--accent-cool);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      color: var(--bg-dark);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      margin-top: 80px;
+      max-width: 700px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .hero span {
+      color: var(--accent-cool);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+    /* --- Buttons --- */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .btn {
+      background: var(--accent-cool);
+      color: var(--bg-dark);
+      border: none;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+    /* --- Placeholder Sections --- */
+    section {
+      margin-top: 50px;
+      padding: 20px;
+      max-width: 800px;
+      background: rgba(224,225,221,0.1); /* a light overlay using text-light */
+      border-radius: 12px;
+      color: var(--text-light);
+    }
+    /* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #0d1b2a;
+  color: #fff;
+  line-height: 1.5;
+  padding: 20px;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1b263b;
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+
+.search-bar input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  width: 220px;
+  background: #0f2c4d;
+  color: #fff;
+}
+
+.view-btn {
+  background: #06b6d4;
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background: #0891b2;
+}
+
+/* Intro */
+.intro {
+  margin-bottom: 25px;
+  font-size: 1rem;
+  color: #d1d5db;
+}
+
+/* Cards */
+.systems {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.card:hover {
+  background: #334155;
+  transform: translateY(-4px);
+}
+
+.card.active {
+  background:#00CFC8;
+  color: #fff;
+}
+.card.active:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+
+.card.a {
+ background: var(--accent-cool);
+  background: #00CFC8;
+  color: #fff;
+  
+}
+.card.a:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+.card.b {
+  background:#00CFC8;
+  color: #fff;
+}
+.card.b:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+.card.c {
+  background: #00CFC8;
+  color: #fff;
+
+}
+.card.c:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+.card.d {
+  background:#00CFC8;
+  color: #fff;
+}
+.card.d:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+    .card.e {
+  background:#00CFC8;
+  color: #fff;
+}
+.card.e:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+    .card.f {
+  background:#00CFC8;
+  color: #fff;
+}
+.card.f:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+.card.g {
+  background: #00CFC8;
+  color: #fff;
+
+}
+.card.g:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+.card.h {
+  background:#00CFC8;
+  color: #fff;
+}
+.card.h:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+    .card.i{
+  background:#00CFC8;
+  color: #fff;
+}
+.card.i:hover {
+      background: var(--accent-warm);
+      color: var(--bg-dark);
+    }
+.card .icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 10px;
+
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  
+}
+
+.card.active p {
+  color: #e2e8f0;
+}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>🩻 BioMorph</h1>
+    <!-- <input type="text" id="search" placeholder="Search body parts..."> -->
+    <!-- <button class="nav-btn" onclick="open3DViewer()">3D Viewer</button> -->
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h2>Explore the <span>Human Body</span> in 3D</h2>
+    <p>Interactive 3D anatomy platform with detailed explanations, animations, and comprehensive learning resources for every body system.</p>
+    <div class="btn-group">
+      <button class="btn" onclick="startExploration()">▶ Start 3D Exploration</button>
+      <button class="btn" onclick="browseSystems()">📚 Browse Systems</button>
+    </div>
+  </div>
+
+  <!-- Placeholder Sections -->
+<section id="output" style="background-color: #8be2df; color:black;">
+  <h3>Welcome!</h3>
+  <p>Choose an option above to begin exploring.</p>
+</section>
+
+<br><br>
+   <center> <main>
+    <p class="intro">
+      Select a body system below to explore detailed anatomy with 3D visualization, 
+      comprehensive explanations, and educational insights.
+    </p>
+
+    <section class="systems">
+      <!-- Skeletal -->
+      <div class="card active" onclick="exploreSystem('Skeletal System')">
+        <span class="icon"></span>
+        <h3>Skeletal System</h3>
+        <p>Bones, joints, and cartilage structure</p>
+        <a href="skeletal.html" target="_blank">🦴</a>
+      
+      </div>
+
+      <!-- Muscular -->
+      <div class="card a" onclick="exploreSystem('Muscular System')">
+        <span class="icon"></span>
+        <h3>Muscular System</h3>
+        <p>Muscles, tendons, and movement</p>
+        <a href="muscle.html" target="_blank">💪🏻</a>
+      </div>
+
+      <!-- Circulatory -->
+        <div class="card b" onclick="exploreSystem('Circulator System')">
+        <span class="icon"><span>
+        <h3>Circulatory System</h3>
+        <p>Heart,bloody vessels and circulation</p>
+        <a href="heart.html" target="_blank">🫀</a>
+        
+      </div>
+       <!-- Nervous -->
+      <!-- <div class="card c" onclick="exploreSystem('Nervous System')">
+        <span class="icon"><span>
+        <h3>Nervous System</h3>
+        <p>Brain, spinal cord, and nerves</p>
+        <a href="brain.html" target="_blank">🧠</a>
+      </div> -->
+
+      <!-- Respiratory -->
+      <div class="card d" onclick="exploreSystem('Respiratory System')">
+        <span class="icon"></span>
+        <h3>Respiratory System</h3>
+        <p>Lungs, airways, and breathing</p>
+         <a href="lungs.html" target="_blank">🫁</a>
+      </div>
+
+       <!-- Digestive -->
+      <div class="card e" onclick="exploreSystem('Digestive System')">
+        <span class="icon"></span>
+        <h3>Digestive System</h3>
+        <p>Stomach, intestines, and digestion</p>
+         <a href="digestive.html" target="_blank">🍎</a>
+        </div> 
+        <!--liver-->
+        <div class="card f" onclick="exploreSystem('liver')">
+        <span class="icon"></span>
+        <h3>filtering blood System</h3>
+        <p>filtering blood, detoxifying substances, producing bile to aid digestion, regulating blood sugar</p>
+         <a href="liver.html" target="_blank">liver</a>
+        </div> 
+        <!--spinal cord-->
+        <div class="card g" onclick="exploreSystem('spinal cord')">
+        <span class="icon"></span>
+        <h3>spinal cord</h3>
+        <p> the central nervous system</p>
+         <a href="spinalcord.html" target="_blank">🩻</a>
+        </div> 
+        <!--skin-->
+        <!-- <div class="card h" onclick="exploreSystem('skin')">
+        <span class="icon"></span>
+        <h3>skin</h3>
+        <p> a protective outer barrier against environmental damage and pathogens</p>
+         <a href="skin.html" target="_blank">✋🏻</a>
+        </div>  -->
+        <!--sense organs-->
+        <div class="card i" onclick="exploreSystem('sense organs')">
+        <span class="icon"></span>
+        <h3>sense organs</h3>
+        <p>eyes, ears, nose, tongue, and skin</p>
+         <a href="senseorgans.html" target="_blank">👀</a>
+        </div> 
+
+    </section>
+  </main></center><br>
+    <main><center>
+    <section id="output" style="background-color: #8be2df; color:black; height:100px;">
+  <h3>Diseases!</h3>
+  <p>we can see the organs ,how thw diseases occurs to human body</p>
+</section>
+    <section class="systems">
+      <!-- heart attack -->
+      <div class="card active" onclick="exploreSystem('heart attack')">
+        <span class="icon"></span>
+        <h3>Heart Attack</h3>
+        <p>What it is, what to do, how it occurs, and how to help.</p>
+        <!-- <p>Bones, joints, and cartilage structure</p> -->
+        <a href="heartattack.html" target="_blank">🫀</a>
+      
+      </div>
+
+      <!-- headache -->
+      <div class="card a" onclick="exploreSystem('headache')">
+        <span class="icon"></span>
+        <h3>headaches</h3>
+        <p>different types of headaches</p>
+        <a href="headache.html" target="_blank">💆🏻‍♀</a>
+      </div>
+
+      <!-- -->
+        <div class="card b" onclick="exploreSystem('lungs disease')">
+        <span class="icon"><span>
+        <h3>lung disease</h3>
+        <p>How the lungs effected by smoking</p>
+        <a href="lungsdisease.html" target="_blank">🫁</a>
+        
+      </div>
+       <!-- Nervous -->
+      <div class="card c" onclick="exploreSystem('cancer')">
+        <span class="icon"><span>
+        <h3>Cancer</h3>
+      
+        <a href="cancer.html" target="_blank">👾</a>
+      </div>
+
+      <!-- Respiratory
+      <div class="card d" onclick="exploreSystem('Respiratory System')">
+        <span class="icon"></span>
+        <h3>Respiratory System</h3>
+        <p>Lungs, airways, and breathing</p>
+         <a href="lungs.html" target="_blank">🫁</a>
+      </div> -->
+
+       <!-- Digestive
+      <div class="card e" onclick="exploreSystem('Digestive System')">
+        <span class="icon"></span>
+        <h3>Digestive System</h3>
+        <p>Stomach, intestines, and digestion</p>
+         <a href="digestive.html" target="_blank">🍎</a>
+        </div> </center> -->
+      </center>
+    
+  <script>
+    // --- Interactive Button Actions ---
+    function startExploration() {
+      document.getElementById('output').innerHTML = `
+        <h3>🔍 Starting 3D Exploration...</h3>
+        <p>Loading the interactive 3D model... (This is where a real 3D viewer like Three.js would appear.)</p>
+      `;
+    }
+
+    function browseSystems() {
+      document.getElementById('output').innerHTML = `
+        <h3>📚 Browse Body Systems</h3>
+        <ul style="text-align:left; line-height:1.8;">
+          <li>🫀 Circulatory System</li>
+          <li>🧠 Nervous System</li>
+          <li>🫁 Respiratory System</li>
+          <li>🦴 Skeletal System</li>
+          <li>💪 Muscular System</li>
+        </ul>
+      `;
+    }
+
+    function open3DViewer() {
+      document.getElementById('output').innerHTML = `
+        <h3>🖥 Opening 3D Viewer...</h3>
+        <p>A real 3D anatomy viewer would be loaded here.</p>
+      `;
+    }
+  </script>
+   <!-- <script src="script.js"></script> -->
+
+</body>
+</html>
+
+  

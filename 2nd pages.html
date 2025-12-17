@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Anatomy Explorer</title>
+  <link rel="stylesheet" href="2ndstyles.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Icons (Emoji fallback already used, so optional) -->
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="logo-3d">3D</span> Human Anatomy Explorer
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search body parts...">
+    </div>
+    <button class="view-btn">3D View</button>
+  </header>
+
+  <main>
+    <p class="intro">
+      Select a body system below to explore detailed anatomy with 3D visualization, 
+      comprehensive explanations, and educational insights.
+    </p>
+
+    <section class="systems">
+      <!-- Skeletal -->
+      <div class="card active" onclick="exploreSystem('Skeletal System')">
+        <span class="icon">🦴</span>
+        <h3>Skeletal System</h3>
+        <p>Bones, joints, and cartilage structure</p>
+      </div>
+
+      <!-- Muscular -->
+      <div class="card a" onclick="exploreSystem('Muscular System')">
+        <span class="icon">💪</span>
+        <h3>Muscular System</h3>
+        <p>Muscles, tendons, and movement</p>
+      </div>
+
+      <!-- Circulatory -->
+      <div class="card b" onclick="exploreSystem('Circulatory System')">
+        <span class="icon">❤</span>
+        <h3>Circulatory System</h3>
+        <p>Heart, blood vessels, and circulation</p>
+      </div>
+
+      <!-- Nervous -->
+      <div class="card c" onclick="exploreSystem('Nervous System')">
+        <span class="icon">🧠</span>
+        <h3>Nervous System</h3>
+        <p>Brain, spinal cord, and nerves</p>
+      </div>
+
+      <!-- Respiratory -->
+      <div class="card d" onclick="exploreSystem('Respiratory System')">
+        <span class="icon">🫁</span>
+        <h3>Respiratory System</h3>
+        <p>Lungs, airways, and breathing</p>
+      </div>
+
+      <!-- Digestive
+      <div class="card" onclick="exploreSystem('Digestive System')">
+        <span class="icon">🍎</span>
+        <h3>Digestive System</h3>
+        <p>Stomach, intestines, and digestion</p>
+      </div> -->
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

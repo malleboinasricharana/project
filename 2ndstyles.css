@@ -1,0 +1,142 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #0d1b2a;
+  color: #fff;
+  line-height: 1.5;
+  padding: 20px;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1b263b;
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.logo-3d {
+  background: #06b6d4;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-right: 6px;
+}
+
+.search-bar input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  width: 220px;
+  background: #0f2c4d;
+  color: #fff;
+}
+
+.view-btn {
+  background: #06b6d4;
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background: #0891b2;
+}
+
+/* Intro */
+.intro {
+  margin-bottom: 25px;
+  font-size: 1rem;
+  color: #d1d5db;
+}
+
+/* Cards */
+.systems {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.card:hover {
+  background: #334155;
+  transform: translateY(-4px);
+}
+
+.card.active {
+  background: #06b6d4;
+  color: #fff;
+  border-color: #0ea5e9;
+}
+
+.card.a {
+  background: #06b6d4;
+  color: #fff;
+  border-color: #0ea5e9;
+}
+.card.b {
+  background: #06b6d4;
+  color: #fff;
+  border-color: #0ea5e9;
+}
+.card.c {
+  background: #06b6d4;
+  color: #fff;
+  border-color: #0ea5e9;
+}
+.card.d {
+  background: #06b6d4;
+  color: #fff;
+  border-color: #0ea5e9;
+}
+.card .icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 10px;
+
+
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  
+}
+
+.card.active p {
+  color: #e2e8f0;
+}
